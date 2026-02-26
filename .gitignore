@@ -1,0 +1,8 @@
+.build/
+.swiftpm/xcode
+.swiftpm/configuration/
+
+
+.DS_Store
+
+DerivedData/
