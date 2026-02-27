@@ -5,8 +5,8 @@ struct DoctorView: View {
 
     var body: some View {
         ZStack {
-            // Root white background expanding to full screen
-            Color.white
+            // Root background expanding to full screen
+            AppColors.dynamicBackground
                 .ignoresSafeArea()
 
             ScrollView {

@@ -80,7 +80,7 @@ struct ReflectionView: View {
             }
             .padding(.horizontal, 20)
         }
-        .background(Color(.systemBackground).ignoresSafeArea())
+        .background(AppColors.dynamicBackground.ignoresSafeArea())
     }
 
     // MARK: - Reflection Cards

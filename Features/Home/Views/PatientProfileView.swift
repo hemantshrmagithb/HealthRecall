@@ -199,7 +199,7 @@ struct PatientProfileView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .background(AppColors.dynamicGroupedBackground.ignoresSafeArea())
         .navigationTitle("Patient Profile")
         .navigationBarTitleDisplayMode(.large)
         .toolbar {

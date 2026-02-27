@@ -49,4 +49,26 @@ enum AppColors {
     // MARK: - Card
     static let cardBackground = Color(.secondarySystemBackground)
     static let cardBorder = Color(.separator)
+
+    // MARK: - Dynamic Adaptive Colors
+    /// Pure black in dark mode, standard system background in light mode
+    static var dynamicBackground: Color {
+        Color(UIColor { traitCollection in
+            traitCollection.userInterfaceStyle == .dark ? .black : .systemBackground
+        })
+    }
+
+    /// Pure black in dark mode, system grouped background in light mode
+    static var dynamicGroupedBackground: Color {
+        Color(UIColor { traitCollection in
+            traitCollection.userInterfaceStyle == .dark ? .black : .systemGroupedBackground
+        })
+    }
+
+    /// Dark gray in dark mode, original label color in light mode (for selection states)
+    static var adaptiveSelectionBackground: Color {
+        Color(UIColor { traitCollection in
+            traitCollection.userInterfaceStyle == .dark ? UIColor(white: 0.15, alpha: 1.0) : .label
+        })
+    }
 }

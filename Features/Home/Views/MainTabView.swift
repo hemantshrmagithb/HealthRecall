@@ -30,7 +30,7 @@ struct MainTabView: View {
                 DoctorView()
             }
                 .tabItem {
-                    Label("Profile", systemImage: "person.crop.circle.fill")
+                    Label("Doctor view", systemImage: "clipboard")
                 }
                 .tag(2)
                 .toolbarBackground(.visible, for: .tabBar)

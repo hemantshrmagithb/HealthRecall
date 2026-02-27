@@ -75,7 +75,7 @@ struct ProfileView: View {
 
             }
             .scrollContentBackground(.hidden)
-            .background(Color.white.ignoresSafeArea())
+            .background(AppColors.dynamicBackground.ignoresSafeArea())
             .navigationTitle("Profile")
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .navigationDestination(isPresented: $showingDoctorView) {

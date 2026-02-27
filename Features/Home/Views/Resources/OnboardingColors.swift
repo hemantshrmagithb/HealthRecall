@@ -15,8 +15,8 @@ enum OnboardingColors {
     /// Deeper crimson for button gradient end-stop
     static let accentTeal = Color(red: 0.55, green: 0.08, blue: 0.10)
 
-    /// Near-black with red tint for the deepest gradient stop
-    static let richBlack = Color(red: 0.08, green: 0.02, blue: 0.03)
+    /// Pure black for gradient depth in dark mode
+    static let richBlack = Color.black
 
     // MARK: - Deep Green Premium Palette (Screen 2)
 
@@ -32,8 +32,8 @@ enum OnboardingColors {
     /// Deeper emerald for button gradient end-stop
     static let accentEmerald = Color(red: 0.08, green: 0.42, blue: 0.22)
 
-    /// Near-black with green tint for the deepest gradient stop
-    static let richGreenBlack = Color(red: 0.02, green: 0.06, blue: 0.03)
+    /// Pure black for gradient depth in dark mode
+    static let richGreenBlack = Color.black
 
     // MARK: - Red Onboarding Background Gradient (Screen 1)
 

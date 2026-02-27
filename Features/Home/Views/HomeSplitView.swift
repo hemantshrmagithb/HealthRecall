@@ -46,7 +46,7 @@ struct HomeSplitView: View {
                 }
             }
         }
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .background(AppColors.dynamicGroupedBackground.ignoresSafeArea())
     }
 
     // MARK: - Empty View
@@ -82,7 +82,7 @@ struct HomeSplitView: View {
                 .frame(width: 60, height: 60)
                 .background(
                     Circle()
-                        .fill(Color(.label))
+                        .fill(AppColors.primary)
                         .shadow(color: .black.opacity(0.18), radius: 8, x: 0, y: 4)
                 )
         }

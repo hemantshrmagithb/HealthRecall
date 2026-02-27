@@ -46,7 +46,7 @@ struct CardCreationView: View {
                     .padding(.horizontal, 20)
                     .padding(.bottom, 16)
             }
-            .background(Color(.systemGroupedBackground).ignoresSafeArea())
+            .background(AppColors.dynamicGroupedBackground.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -95,7 +95,7 @@ struct CardCreationView: View {
                 .frame(height: 54)
                 .background(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(Color(.label))
+                        .fill(AppColors.primary)
                 )
         }
         .buttonStyle(.plain)
@@ -162,7 +162,7 @@ struct CardCreationView: View {
                             .frame(maxWidth: .infinity).frame(height: 56)
                             .background(
                                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    .fill(vm.energyLevel == level ? Color(.label) : Color(.secondarySystemGroupedBackground))
+                                    .fill(vm.energyLevel == level ? AppColors.adaptiveSelectionBackground : Color(.secondarySystemGroupedBackground))
                             )
                     }
                     .buttonStyle(.plain)
@@ -194,7 +194,7 @@ struct CardCreationView: View {
                     .font(.system(size: 34, weight: .bold, design: .rounded))
                     .foregroundStyle(Color(.label))
                     .frame(maxWidth: .infinity)
-                Slider(value: $vm.sleepHours, in: 0...14, step: 0.5).tint(Color(.label))
+                Slider(value: $vm.sleepHours, in: 0...14, step: 0.5).tint(AppColors.primary)
                 HStack {
                     Text("0h").font(.system(size: 12)).foregroundStyle(Color(.tertiaryLabel))
                     Spacer()
@@ -253,7 +253,7 @@ struct CardCreationView: View {
                         .padding(.horizontal, 16).padding(.vertical, 14)
                         .background(
                             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(vm.selectedTriggers.contains(t) ? Color(.label) : Color(.secondarySystemGroupedBackground))
+                                .fill(vm.selectedTriggers.contains(t) ? AppColors.adaptiveSelectionBackground : Color(.secondarySystemGroupedBackground))
                         )
                     }
                     .buttonStyle(.plain)
@@ -303,7 +303,7 @@ struct CardCreationView: View {
             .frame(maxWidth: full ? .infinity : nil).frame(minHeight: 50).frame(maxWidth: .infinity)
             .background(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(on ? Color(.label) : Color(.secondarySystemGroupedBackground))
+                    .fill(on ? AppColors.adaptiveSelectionBackground : Color(.secondarySystemGroupedBackground))
             )
         }
         .buttonStyle(.plain)

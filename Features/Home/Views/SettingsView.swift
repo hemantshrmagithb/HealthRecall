@@ -16,7 +16,7 @@ struct SettingsView: View {
                         Label("Dark Mode", systemImage: "moon.fill")
                             .foregroundStyle(Color(.label))
                     }
-                    .tint(Color(.label))
+                    .tint(AppColors.primary)
                 } header: {
                     Text("Appearance")
                 }
@@ -90,7 +90,7 @@ struct SettingsView: View {
                 .listRowBackground(Color(.secondarySystemGroupedBackground))
             }
             .scrollContentBackground(.hidden)
-            .background(Color(.systemGroupedBackground).ignoresSafeArea())
+            .background(AppColors.dynamicGroupedBackground.ignoresSafeArea())
             .navigationTitle("Settings")
             .alert("Delete All Entries?", isPresented: $showingDeleteAlert) {
                 Button("Cancel", role: .cancel) { }
