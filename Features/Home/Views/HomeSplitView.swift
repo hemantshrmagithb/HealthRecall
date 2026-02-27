@@ -3,19 +3,87 @@ import SwiftUI
 struct HomeSplitView: View {
     @Environment(AppEnvironment.self) private var appEnv
     @State private var viewModel = MemoryViewModel()
+    
+    // UI State for Actions
+    @State private var showDeleteConfirmation = false
+    @State private var shareText: String?
+    @State private var showShareSheet = false
 
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottomTrailing) {
                 listContent
-
-                floatingAddButton
+                
+                if !viewModel.isSelectionMode {
+                    floatingAddButton
+                }
             }
-            .navigationTitle(Constants.appName)
+            .navigationTitle(viewModel.isSelectionMode ? "" : Constants.appName)
+            .navigationBarTitleDisplayMode(viewModel.isSelectionMode ? .inline : .large)
+            .toolbar {
+                if viewModel.isSelectionMode {
+                    ToolbarItem(placement: .topBarLeading) {
+                        HStack(spacing: 20) {
+                            Button {
+                                shareText = viewModel.exportText(for: appEnv.memories)
+                                showShareSheet = true
+                            } label: {
+                                Image(systemName: "square.and.arrow.up")
+                                    .font(.system(size: 17))
+                            }
+                            
+                            Button(role: .destructive) {
+                                showDeleteConfirmation = true
+                            } label: {
+                                Image(systemName: "trash")
+                                    .font(.system(size: 17))
+                                    .foregroundStyle(.red)
+                            }
+                        }
+                    }
+                    
+                    ToolbarItem(placement: .principal) {
+                        Text("\(viewModel.selectedIds.count) Selected")
+                            .font(.system(size: 17, weight: .semibold))
+                    }
+                    
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Cancel") {
+                            withAnimation { viewModel.clearSelection() }
+                        }
+                    }
+                } else {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Menu {
+                            Button {
+                                withAnimation { viewModel.isSelectionMode = true }
+                            } label: {
+                                Label("Select Notes", systemImage: "checkmark.circle")
+                            }
+                        } label: {
+                            Image(systemName: "ellipsis.circle")
+                                .font(.system(size: 18))
+                        }
+                    }
+                }
+            }
             .sheet(isPresented: $viewModel.showingAddMemory) {
                 CardCreationView { memory in
                     appEnv.addMemory(memory)
                 }
+            }
+            .sheet(isPresented: $showShareSheet) {
+                if let text = shareText {
+                    ShareSheet(activityItems: [text])
+                }
+            }
+            .alert("Delete Notes?", isPresented: $showDeleteConfirmation) {
+                Button("Delete", role: .destructive) {
+                    deleteSelected()
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Are you sure you want to delete these \(viewModel.selectedIds.count) notes? This action cannot be undone.")
             }
         }
     }
@@ -30,10 +98,23 @@ struct HomeSplitView: View {
                 ScrollView {
                     LazyVStack(spacing: 8) {
                         ForEach(viewModel.filteredMemories(from: appEnv.memories)) { memory in
-                            NavigationLink(value: memory.id) {
-                                HealthCardRow(memory: memory)
+                            if viewModel.isSelectionMode {
+                                HealthCardRow(
+                                    memory: memory,
+                                    isSelected: viewModel.selectedIds.contains(memory.id),
+                                    isSelectionMode: true
+                                )
+                                .onTapGesture {
+                                    withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) {
+                                        viewModel.toggleSelection(for: memory.id)
+                                    }
+                                }
+                            } else {
+                                NavigationLink(value: memory.id) {
+                                    HealthCardRow(memory: memory)
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                         }
                     }
                     .padding(.horizontal, 16)
@@ -47,6 +128,17 @@ struct HomeSplitView: View {
             }
         }
         .background(AppColors.dynamicGroupedBackground.ignoresSafeArea())
+    }
+
+    // MARK: - Actions
+    
+    private func deleteSelected() {
+        withAnimation {
+            for id in viewModel.selectedIds {
+                appEnv.deleteMemory(id: id)
+            }
+            viewModel.clearSelection()
+        }
     }
 
     // MARK: - Empty View

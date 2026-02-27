@@ -52,7 +52,11 @@ final class AppEnvironment: @unchecked Sendable {
     }
 
     func deleteMemory(_ memory: Memory) {
-        memories.removeAll { $0.id == memory.id }
+        deleteMemory(id: memory.id)
+    }
+
+    func deleteMemory(id: UUID) {
+        memories.removeAll { $0.id == id }
         saveAll()
     }
 

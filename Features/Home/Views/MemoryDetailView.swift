@@ -2,6 +2,10 @@ import SwiftUI
 
 struct MemoryDetailView: View {
     let memory: Memory
+    @Environment(AppEnvironment.self) private var appEnv
+    @Environment(\.dismiss) private var dismiss
+    @State private var showDeleteConfirmation = false
+    @State private var showShareSheet = false
 
     var body: some View {
         ScrollView {
@@ -83,6 +87,37 @@ struct MemoryDetailView: View {
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
         .navigationTitle("Health Card")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button {
+                        showShareSheet = true
+                    } label: {
+                        Label("Export", systemImage: "square.and.arrow.up")
+                    }
+                    
+                    Button(role: .destructive) {
+                        showDeleteConfirmation = true
+                    } label: {
+                        Label("Delete", systemImage: "trash")
+                    }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+            }
+        }
+        .sheet(isPresented: $showShareSheet) {
+            ShareSheet(activityItems: [MemoryViewModel().generateSummary(for: [memory])])
+        }
+        .alert("Delete Health Card?", isPresented: $showDeleteConfirmation) {
+            Button("Delete", role: .destructive) {
+                appEnv.deleteMemory(id: memory.id)
+                dismiss()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Are you sure you want to delete this memory? This action cannot be undone.")
+        }
     }
 
     // MARK: - Section
