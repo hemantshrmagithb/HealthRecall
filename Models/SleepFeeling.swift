@@ -10,4 +10,12 @@ enum SleepFeeling: String, CaseIterable, Codable, Identifiable, Sendable {
     var label: String {
         rawValue.capitalized
     }
+
+    var icon: String {
+        switch self {
+        case .rested: return "sun.max"
+        case .disturbed: return "cloud.sun"
+        case .poor: return "cloud.bolt"
+        }
+    }
 }

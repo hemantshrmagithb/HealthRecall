@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppEnvironment.self) private var appEnv
     @AppStorage("isDarkMode") private var isDarkMode = false
+    @AppStorage("isHapticEnabled") private var isHapticEnabled = true
 
     @State private var showingDeleteAlert = false
     @State private var showingExportSheet = false
@@ -10,37 +11,89 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
-                // MARK: - Appearance
+                // MARK: - Profile Section
+                Section {
+                    NavigationLink(destination: PatientProfileView()) {
+                        HStack(spacing: AppSpacing.md) {
+                            Circle()
+                                .fill(
+                                    LinearGradient(
+                                        colors: [Color(.secondaryLabel), Color(.tertiaryLabel)],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
+                                .frame(width: 50, height: 50)
+                                .overlay(
+                                    Text(appEnv.patientName.isEmpty ? "A" : String(appEnv.patientName.prefix(1)).uppercased())
+                                        .font(.system(size: 20, weight: .medium, design: .rounded))
+                                        .foregroundStyle(.white)
+                                )
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(appEnv.patientName.isEmpty ? "Setup Profile" : appEnv.patientName)
+                                    .font(.system(size: 17, weight: .semibold, design: .rounded))
+                                    .foregroundStyle(Color(.label))
+                                
+                                Text("Edit Info")
+                                    .font(.system(size: 14))
+                                    .foregroundStyle(AppColors.primary)
+                            }
+
+                            Spacer()
+                        }
+                    }
+                    .padding(.vertical, 4)
+                } header: {
+                    Text("Profile")
+                }
+                .listRowBackground(Color(.secondarySystemGroupedBackground))
+
+                // MARK: - System Preferences
                 Section {
                     Toggle(isOn: $isDarkMode) {
                         Label("Dark Mode", systemImage: "moon.fill")
                             .foregroundStyle(Color(.label))
                     }
                     .tint(AppColors.primary)
+
+                    Toggle(isOn: $isHapticEnabled) {
+                        Label("Haptic Feedback", systemImage: "hand.tap.fill")
+                            .foregroundStyle(Color(.label))
+                    }
+                    .tint(AppColors.primary)
                 } header: {
-                    Text("Appearance")
+                    Text("System Preferences")
                 }
                 .listRowBackground(Color(.secondarySystemGroupedBackground))
 
-                // MARK: - About
+                // MARK: - Accessibility
                 Section {
                     HStack {
-                        Label("Version", systemImage: "info.circle")
+                        Label("Large Text", systemImage: "textformat.size")
                             .foregroundStyle(Color(.label))
                         Spacer()
-                        Text("1.0")
+                        Text("System")
                             .foregroundStyle(Color(.tertiaryLabel))
                     }
 
                     HStack {
-                        Label("Developer", systemImage: "person.fill")
+                        Label("High Contrast", systemImage: "circle.lefthalf.filled")
                             .foregroundStyle(Color(.label))
                         Spacer()
-                        Text("Sharma Hemant Kumar")
+                        Text("System")
+                            .foregroundStyle(Color(.tertiaryLabel))
+                    }
+
+                    HStack {
+                        Label("Reduce Motion", systemImage: "move.3d")
+                            .foregroundStyle(Color(.label))
+                        Spacer()
+                        Text("System")
                             .foregroundStyle(Color(.tertiaryLabel))
                     }
                 } header: {
-                    Text("About")
+                    Text("Accessibility")
                 }
                 .listRowBackground(Color(.secondarySystemGroupedBackground))
 
@@ -51,14 +104,6 @@ struct SettingsView: View {
                             .foregroundStyle(Color(.label))
                         Spacer()
                         Text("\(appEnv.memories.count)")
-                            .foregroundStyle(Color(.secondaryLabel))
-                    }
-
-                    HStack {
-                        Label("Privacy", systemImage: "lock.shield.fill")
-                            .foregroundStyle(Color(.label))
-                        Spacer()
-                        Text("Local Only")
                             .foregroundStyle(Color(.secondaryLabel))
                     }
 
@@ -79,8 +124,8 @@ struct SettingsView: View {
                         showingDeleteAlert = true
                     } label: {
                         HStack {
-                            Label("Delete All Entries", systemImage: "trash")
-                                .foregroundStyle(Color.red.opacity(0.78))
+                            Label("Delete All Memories", systemImage: "trash")
+                                .foregroundStyle(Color.red.opacity(0.85))
                             Spacer()
                         }
                     }
@@ -88,17 +133,31 @@ struct SettingsView: View {
                     Text("Data & Privacy")
                 }
                 .listRowBackground(Color(.secondarySystemGroupedBackground))
+
+                // MARK: - About
+                Section {
+                    HStack {
+                        Label("Version", systemImage: "info.circle")
+                            .foregroundStyle(Color(.label))
+                        Spacer()
+                        Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
+                            .foregroundStyle(Color(.tertiaryLabel))
+                    }
+                } header: {
+                    Text("About")
+                }
+                .listRowBackground(Color(.secondarySystemGroupedBackground))
             }
             .scrollContentBackground(.hidden)
             .background(AppColors.dynamicGroupedBackground.ignoresSafeArea())
             .navigationTitle("Settings")
-            .alert("Delete All Entries?", isPresented: $showingDeleteAlert) {
+            .alert("Delete All Memories?", isPresented: $showingDeleteAlert) {
                 Button("Cancel", role: .cancel) { }
                 Button("Delete", role: .destructive) {
                     appEnv.memories.removeAll()
                 }
             } message: {
-                Text("This action cannot be undone.")
+                Text("This action cannot be undone and will permanently remove all your logged data.")
             }
             .sheet(isPresented: $showingExportSheet) {
                 exportSheet
@@ -131,25 +190,6 @@ struct SettingsView: View {
     }
 
     private func generateExportText() -> String {
-        guard !appEnv.memories.isEmpty else {
-            return "Health Recall — No data recorded yet."
-        }
-
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .short
-
-        var lines: [String] = ["Health Recall — Exported Data", ""]
-
-        for memory in appEnv.memories {
-            let date = formatter.string(from: memory.date)
-            lines.append("\(date)")
-            lines.append("  \(memory.title)")
-            lines.append("  \(memory.summary)")
-            lines.append("")
-        }
-
-        lines.append("Total entries: \(appEnv.memories.count)")
-        return lines.joined(separator: "\n")
+        ReportGenerator.generateExtensiveReport(for: appEnv)
     }
 }

@@ -79,6 +79,7 @@ struct CardCreationView: View {
 
     private var actionButton: some View {
         Button {
+            HapticManager.shared.buttonTap()
             if vm.isLastStep {
                 onSave(vm.buildMemory())
                 dismiss()
@@ -133,16 +134,34 @@ struct CardCreationView: View {
             subtitle("What does it feel like?")
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                 ForEach(Sensation.allCases) { s in
-                    pill(s.label, on: vm.symptomSensation == s) { vm.symptomSensation = s }
+                    pill(s.label, icon: s.icon, on: vm.symptomSensation == s) { vm.symptomSensation = s }
                 }
             }
 
             subtitle("Intensity")
-            HStack(spacing: 10) {
-                ForEach(Intensity.allCases) { i in
-                    pill(i.label, on: vm.symptomIntensity == i) { vm.symptomIntensity = i }
+            VStack(spacing: 12) {
+                Slider(value: Binding(
+                    get: { vm.symptomIntensity.value },
+                    set: { newValue in
+                        if abs(newValue - vm.symptomIntensity.value) > 0.1 {
+                             HapticManager.shared.selectionChanged()
+                        }
+                        vm.symptomIntensity = Intensity(newValue)
+                    }
+                ), in: 0...1)
+                .tint(AppColors.primary)
+
+                HStack {
+                    Text("Low")
+                    Spacer()
+                    Text("Medium")
+                    Spacer()
+                    Text("High")
                 }
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(Color(.tertiaryLabel))
             }
+            .padding(.horizontal, 4)
         }
     }
 
@@ -154,6 +173,7 @@ struct CardCreationView: View {
             HStack(spacing: 10) {
                 ForEach(1...5, id: \.self) { level in
                     Button {
+                        HapticManager.shared.selectionChanged()
                         vm.energyLevel = level
                     } label: {
                         Text("\(level)")
@@ -185,7 +205,7 @@ struct CardCreationView: View {
             subtitle("How did you sleep?")
             HStack(spacing: 10) {
                 ForEach(SleepFeeling.allCases) { f in
-                    pill(f.label, on: vm.sleepFeeling == f) { vm.sleepFeeling = f }
+                    pill(f.label, icon: f.icon, on: vm.sleepFeeling == f) { vm.sleepFeeling = f }
                 }
             }
             subtitle("Hours of sleep")
@@ -233,6 +253,7 @@ struct CardCreationView: View {
             VStack(spacing: 10) {
                 ForEach(ContextTrigger.allCases) { t in
                     Button {
+                        HapticManager.shared.selectionChanged()
                         withAnimation(.easeInOut(duration: 0.15)) { vm.toggleTrigger(t) }
                     } label: {
                         HStack(spacing: 14) {
@@ -269,7 +290,7 @@ struct CardCreationView: View {
             subtitle("How does your mind feel?")
             VStack(spacing: 10) {
                 ForEach(MentalState.allCases) { s in
-                    pill(s.label, on: vm.mentalState == s, full: true) { vm.mentalState = s }
+                    pill(s.label, icon: s.icon, on: vm.mentalState == s, full: true) { vm.mentalState = s }
                 }
             }
         }
@@ -293,6 +314,7 @@ struct CardCreationView: View {
 
     private func pill(_ label: String, icon: String? = nil, on: Bool, full: Bool = false, action: @escaping () -> Void) -> some View {
         Button {
+            HapticManager.shared.selectionChanged()
             withAnimation(.easeInOut(duration: 0.15)) { action() }
         } label: {
             HStack(spacing: 8) {

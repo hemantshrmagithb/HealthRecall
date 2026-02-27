@@ -103,8 +103,37 @@ struct Memory: Identifiable, Codable, Sendable {
     }
 
     var relativeDate: String {
-        let f = RelativeDateTimeFormatter()
-        f.unitsStyle = .short
-        return f.localizedString(for: date, relativeTo: Date())
+        let now = Date()
+        let calendar = Calendar.current
+        let diff = Int(now.timeIntervalSince(date))
+        
+        // Under 60 seconds -> "Just now"
+        if diff < 60 {
+            return "Just now"
+        }
+        
+        // Under 1 hour -> "X min(s) ago"
+        let minutes = diff / 60
+        if minutes < 60 {
+            return minutes == 1 ? "1 min ago" : "\(minutes) mins ago"
+        }
+        
+        // If today -> "X hour(s) ago"
+        if calendar.isDateInToday(date) {
+            let hours = minutes / 60
+            return hours == 1 ? "1 hour ago" : "\(hours) hours ago"
+        }
+        
+        // If yesterday -> "Yesterday"
+        if calendar.isDateInYesterday(date) {
+            return "Yesterday"
+        }
+        
+        // Otherwise -> "X days ago"
+        let startOfToday = calendar.startOfDay(for: now)
+        let startOfDate = calendar.startOfDay(for: date)
+        let dayDiff = calendar.dateComponents([.day], from: startOfDate, to: startOfToday).day ?? 0
+        
+        return dayDiff == 1 ? "Yesterday" : "\(dayDiff) days ago"
     }
 }

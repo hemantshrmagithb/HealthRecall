@@ -1,37 +1,49 @@
 import SwiftUI
 
-enum Intensity: String, CaseIterable, Codable, Identifiable, Sendable {
-    case low
-    case medium
-    case high
-
-    var id: String { rawValue }
+struct Intensity: RawRepresentable, Codable, Identifiable, Sendable, Equatable {
+    var value: Double // 0.0 (Low) to 1.0 (High)
+    
+    init(_ value: Double) {
+        self.value = max(0, min(1, value))
+    }
+    
+    init?(rawValue: String) {
+        switch rawValue.lowercased() {
+        case "low": self.value = 0.2
+        case "medium": self.value = 0.5
+        case "high": self.value = 0.8
+        default: self.value = 0.5
+        }
+    }
+    
+    var rawValue: String {
+        label.lowercased()
+    }
+    
+    var id: Double { value }
 
     var label: String {
-        rawValue.capitalized
+        if value < 0.33 { return "Low" }
+        if value < 0.66 { return "Medium" }
+        return "High"
     }
 
     var icon: String {
-        switch self {
-        case .low: return "circle.fill"
-        case .medium: return "circle.inset.filled"
-        case .high: return "exclamationmark.circle.fill"
-        }
+        if value < 0.33 { return "circle.fill" }
+        if value < 0.66 { return "circle.inset.filled" }
+        return "exclamationmark.circle.fill"
     }
 
     var color: Color {
-        switch self {
-        case .low: return Color(hue: 0.35, saturation: 0.45, brightness: 0.80)
-        case .medium: return Color(hue: 0.12, saturation: 0.55, brightness: 0.90)
-        case .high: return Color(hue: 0.02, saturation: 0.60, brightness: 0.85)
-        }
+        // Blending from a calm teal/blue to the primary red based on intensity
+        let primaryRed = Color(hue: 0.0, saturation: 0.60, brightness: 0.78)
+        let neutralGray = Color(.systemGray3)
+        return value > 0.5 ? primaryRed : neutralGray
     }
 
-    var accessibilityLabel: String {
-        switch self {
-        case .low: return "Low intensity"
-        case .medium: return "Medium intensity"
-        case .high: return "High intensity"
-        }
-    }
+    static let low = Intensity(0.2)
+    static let medium = Intensity(0.5)
+    static let high = Intensity(0.8)
+    
+    static var allCases: [Intensity] { [.low, .medium, .high] }
 }

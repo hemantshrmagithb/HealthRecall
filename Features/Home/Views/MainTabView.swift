@@ -25,7 +25,7 @@ struct MainTabView: View {
                 .toolbarBackground(.visible, for: .tabBar)
                 .toolbarBackground(Material.thickMaterial, for: .tabBar)
 
-            // 3) Profile → Health Recall (direct)
+            // 3) Profile → HealthRecall (direct)
             NavigationStack {
                 DoctorView()
             }
@@ -46,5 +46,8 @@ struct MainTabView: View {
                 .toolbarBackground(Material.thickMaterial, for: .tabBar)
         }
         .tint(AppColors.primary)
+        .onChange(of: selectedTab) { _, _ in
+            HapticManager.shared.tabSelection()
+        }
     }
 }

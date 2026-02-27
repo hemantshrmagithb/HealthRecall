@@ -1,7 +1,7 @@
 import Foundation
 
 enum Constants {
-    static let appName = "HealthMemory"
+    static let appName = "HealthRecall"
     static let appVersion = "1.0"
 
     // Onboarding
@@ -10,4 +10,5 @@ enum Constants {
     // Storage Keys
     static let memoriesKey = "stored_memories"
     static let onboardingCompleteKey = "has_completed_onboarding"
+    static let launchSkipKey = "has_launched_before"
 }

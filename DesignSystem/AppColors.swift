@@ -65,10 +65,14 @@ enum AppColors {
         })
     }
 
-    /// Dark gray in dark mode, original label color in light mode (for selection states)
+    /// Accent color (primary) in dark mode, black (label) in light mode (for selection states)
     static var adaptiveSelectionBackground: Color {
         Color(UIColor { traitCollection in
-            traitCollection.userInterfaceStyle == .dark ? UIColor(white: 0.15, alpha: 1.0) : .label
+            if traitCollection.userInterfaceStyle == .dark {
+                return UIColor(AppColors.primary)
+            } else {
+                return .label
+            }
         })
     }
 }

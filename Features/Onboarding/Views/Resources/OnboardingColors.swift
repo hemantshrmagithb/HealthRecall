@@ -1,22 +1,36 @@
 import SwiftUI
 
 enum OnboardingColors {
-    // MARK: - Deep Red Premium Palette (Screen 1)
+    // MARK: - Deep Blue/Cyan Premium Palette (Screen 1)
 
-    /// Rich deep crimson — primary brand anchor
-    static let deepTeal = Color(red: 0.55, green: 0.08, blue: 0.10)
+    /// Rich deep navy blue — primary brand anchor
+    static let deepBlue = Color(red: 0.05, green: 0.15, blue: 0.25)
 
-    /// Near-black maroon for gradient depth
-    static let darkForest = Color(red: 0.22, green: 0.03, blue: 0.05)
+    /// Near-black navy for gradient depth
+    static let darkNavyForest = Color(red: 0.02, green: 0.06, blue: 0.10)
 
-    /// Warm mid-red accent for button highlights
-    static let accentCyan = Color(red: 0.78, green: 0.16, blue: 0.18)
+    /// Vibrant cyan accent for button highlights
+    static let accentCyan = Color(red: 0.16, green: 0.65, blue: 0.75)
 
-    /// Deeper crimson for button gradient end-stop
-    static let accentTeal = Color(red: 0.55, green: 0.08, blue: 0.10)
+    /// Deeper teal for button gradient end-stop
+    static let accentTeal = Color(red: 0.08, green: 0.42, blue: 0.52)
 
     /// Pure black for gradient depth in dark mode
     static let richBlack = Color.black
+
+    // MARK: - Deep Red Premium Palette (Screen 1)
+
+    /// Rich deep medical red — primary brand anchor
+    static let deepRed = Color(red: 0.45, green: 0.05, blue: 0.05)
+
+    /// Near-black red for gradient depth
+    static let darkRedForest = Color(red: 0.12, green: 0.02, blue: 0.02)
+
+    /// Vibrant red for button highlights
+    static let accentRed = Color(red: 0.85, green: 0.12, blue: 0.12)
+
+    /// Deeper crimson for button gradient shadows
+    static let accentMaroon = Color(red: 0.55, green: 0.08, blue: 0.08)
 
     // MARK: - Deep Green Premium Palette (Screen 2)
 
@@ -37,13 +51,13 @@ enum OnboardingColors {
 
     // MARK: - Red Onboarding Background Gradient (Screen 1)
 
-    /// Premium cinematic gradient — dark maroon flowing into near-black
+    /// Premium cinematic gradient — dark red flowing into pure black
     static let onboardingBackground = LinearGradient(
         colors: [
-            darkForest,
-            deepTeal,
-            deepTeal.opacity(0.9),
-            richBlack
+            darkRedForest,
+            deepRed,
+            deepRed.opacity(0.8),
+            Color.black
         ],
         startPoint: .top,
         endPoint: .bottom
@@ -51,7 +65,7 @@ enum OnboardingColors {
 
     // MARK: - Green Onboarding Background Gradient (Screen 2)
 
-    /// Premium cinematic gradient — dark emerald flowing into near-black
+    /// Premium cinematic gradient — dark emerald flowing into pure black
     static let greenOnboardingBackground = LinearGradient(
         colors: [
             darkGreenForest,
@@ -68,8 +82,8 @@ enum OnboardingColors {
     /// Rich red gradient for the primary CTA
     static let buttonGradient = LinearGradient(
         colors: [
-            accentCyan,
-            accentTeal
+            accentRed,
+            accentMaroon
         ],
         startPoint: .topLeading,
         endPoint: .bottomTrailing

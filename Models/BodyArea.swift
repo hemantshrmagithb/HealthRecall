@@ -24,8 +24,8 @@ enum BodyArea: String, CaseIterable, Codable, Identifiable, Sendable {
     var icon: String {
         switch self {
         case .head: return "brain.head.profile"
-        case .chest: return "lungs.fill"
-        case .stomach: return "pill.circle.fill"
+        case .chest: return "lungs"
+        case .stomach: return "pills"
         case .back: return "figure.stand"
         case .legs: return "figure.walk"
         case .fullBody: return "figure.arms.open"

@@ -1,15 +1,27 @@
 import SwiftUI
 
 @main
-struct HealthMemoryApp: App {
+struct HealthRecall: App {
     @State private var appEnvironment = AppEnvironment()
     @AppStorage("isCalmMode") private var isCalmMode = false
     @AppStorage("isDarkMode") private var isDarkMode = false
+    @AppStorage(Constants.launchSkipKey) private var hasLaunchedBefore = false
+    @State private var showLoading: Bool
+
+    init() {
+        // Only show loading if it's the first launch
+        _showLoading = State(initialValue: !UserDefaults.standard.bool(forKey: Constants.launchSkipKey))
+    }
 
     var body: some Scene {
         WindowGroup {
             Group {
-                if appEnvironment.hasCompletedOnboarding {
+                if showLoading {
+                    LoadingView {
+                        hasLaunchedBefore = true
+                        showLoading = false
+                    }
+                } else if appEnvironment.hasCompletedOnboarding {
                     MainTabView()
                 } else {
                     OnboardingView {

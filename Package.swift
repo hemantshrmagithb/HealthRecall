@@ -8,18 +8,19 @@ import PackageDescription
 import AppleProductTypes
 
 let package = Package(
-    name: "HealthRecallApp",
+    name: "HealthRecall",
     platforms: [
         .iOS("17.0")
     ],
     products: [
         .iOSApplication(
-            name: "HealthRecallApp",
-            targets: ["AppModule"],
+            name: "HealthRecall",
+            targets: ["HealthRecall"],
             bundleIdentifier: "com.hemant.HealthRecallApp",
+            teamIdentifier: "S8RUC8TU66",
             displayVersion: "1.0",
             bundleVersion: "1",
-            appIcon: .placeholder(icon: .paper),
+            appIcon: .asset("AppIcon"),
             accentColor: .presetColor(.yellow),
             supportedDeviceFamilies: [
                 .pad,
@@ -35,7 +36,7 @@ let package = Package(
     ],
     targets: [
         .executableTarget(
-            name: "AppModule",
+            name: "HealthRecall",
             path: "."
         )
     ],
