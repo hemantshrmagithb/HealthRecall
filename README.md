@@ -77,4 +77,4 @@ This project is developed for the Swift Student Challenge. All rights reserved.
 
 ---
 
-*Made with ❤️ for better health awareness.*
+
