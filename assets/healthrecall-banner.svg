@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="HealthRecall Banner">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FBFF"/>
+      <stop offset="55%" stop-color="#EDF4FF"/>
+      <stop offset="100%" stop-color="#E3EEFF"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="82%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#3B9EFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#3B9EFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B9EFF"/>
+      <stop offset="100%" stop-color="#0A66E6"/>
+    </linearGradient>
+    <filter id="cardDrop" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A3A7A" flood-opacity="0.10"/>
+    </filter>
+    <filter id="iconDrop" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0A66E6" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="360" rx="24" fill="url(#canvasBg)"/>
+  <rect width="1200" height="360" rx="24" fill="url(#glowBlue)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="23.25" fill="none" stroke="#D2E2FA" stroke-width="1.5"/>
+
+  <!-- Left: Logo + Identity -->
+  <g transform="translate(88, 96)">
+    <rect width="84" height="84" rx="22" fill="url(#iconGrad)" filter="url(#iconDrop)"/>
+    <rect x="20" y="17" width="44" height="50" rx="10" fill="#FFFFFF" fill-opacity="0.96"/>
+    <path d="M26 42 H33 L37 33 L42 51 L47 37 L50 42 H58" fill="none" stroke="#0A66E6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="27" y="55" width="18" height="3" rx="1.5" fill="#94B8E8"/>
+    <circle cx="56" cy="25" r="2.8" fill="#34C759"/>
+  </g>
+
+  <text x="196" y="138" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-1.2" fill="#0F172A">HealthRecall</text>
+  <text x="198" y="174" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#1D4ED8">Your Health. Your Memories. Your Privacy.</text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(88, 224)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">
+    <rect x="0" y="0" width="128" height="34" rx="17" fill="#FFFFFF" stroke="#D7E6FC" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4" fill="#0A66E6"/>
+    <text x="30" y="21.5" fill="#1E293B">SwiftUI · iOS 17</text>
+
+    <rect x="140" y="0" width="132" height="34" rx="17" fill="#FFFFFF" stroke="#D7E6FC" stroke-width="1"/>
+    <circle cx="158" cy="17" r="4" fill="#10B981"/>
+    <text x="170" y="21.5" fill="#1E293B">100% On-Device</text>
+
+    <rect x="284" y="0" width="142" height="34" rx="17" fill="#FFFFFF" stroke="#D7E6FC" stroke-width="1"/>
+    <circle cx="302" cy="17" r="4" fill="#6366F1"/>
+    <text x="314" y="21.5" fill="#1E293B">Doctor Recall View</text>
+  </g>
+
+  <!-- Right: Minimal Memory Card Preview -->
+  <g transform="translate(770, 56)" filter="url(#cardDrop)">
+    <rect x="16" y="18" width="330" height="224" rx="22" fill="#FFFFFF" fill-opacity="0.65" stroke="#D8E6FB" stroke-width="1"/>
+    <rect x="0" y="0" width="330" height="224" rx="22" fill="#FFFFFF" stroke="#DCE8FA" stroke-width="1.2"/>
+
+    <!-- Card Header -->
+    <rect x="22" y="22" width="40" height="40" rx="12" fill="#EFF6FF"/>
+    <path d="M31 42 H37 L40 34 L44 50 L48 38 L50 42 H54" fill="none" stroke="#0A66E6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="74" y="38" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#0F172A">Health Memory Card</text>
+    <text x="74" y="56" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">Stressed · Medium · Head</text>
+
+    <!-- Tags -->
+    <rect x="22" y="82" width="84" height="26" rx="13" fill="#EEF2FF"/>
+    <text x="36" y="99" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#4F46E5">Late Sleep</text>
+
+    <rect x="114" y="82" width="96" height="26" rx="13" fill="#EFF6FF"/>
+    <text x="128" y="99" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2563EB">Screen Time</text>
+
+    <!-- Observation -->
+    <rect x="22" y="124" width="286" height="48" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="34" y="145" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#334155">Mild headache after late sleep</text>
+    <text x="34" y="162" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Helvetica, Arial, sans-serif" font-size="11" fill="#94A3B8">Recall clarity: 80% · Stored locally</text>
+
+    <!-- Footer -->
+    <circle cx="28" cy="196" r="4" fill="#34C759"/>
+    <text x="40" y="200" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#64748B">On-device · Offline</text>
+    <rect x="242" y="184" width="66" height="24" rx="12" fill="#EFF6FF"/>
+    <text x="255" y="200" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0A66E6">Recall</text>
+  </g>
+</svg>
