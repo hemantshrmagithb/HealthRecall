@@ -212,30 +212,6 @@ HealthRecall is engineered around a strict **local-first, offline-first** model:
 
 ---
 
-## 🗺 Roadmap
-
-### Completed
-- [x] 4-slide onboarding experience
-- [x] Guided 6-step Health Memory Card creation
-- [x] Adaptive `NavigationSplitView` timeline with mood filtering and search
-- [x] Health Recall Mode (`DoctorView`) with 7/14/28-day frequency and time-of-day patterns
-- [x] Reflection & Weekly Reflection observational views
-- [x] Local Patient Profile with email and phone validation
-- [x] Dark Mode and Calm Mode accessibility support
-- [x] Plain-text health data export (`ShareLink`) and full memory deletion
-- [x] Streaks, XP, and 6 unlockable achievements
-
-### Planned Improvements
-- [ ] **Biometric App Lock:** Gate app access using `LocalAuthentication` (Face ID / Touch ID)
-- [ ] **Dedicated Medication & Remedy Tracking:** Structured fields for medications, dosages, and relief notes
-- [ ] **PDF Report Export:** Formatted clinical summary PDFs alongside plain-text sharing
-- [ ] **App Screenshots & Demo Media:** Visual walkthroughs in this README
-
-### Future Possibilities
-- [ ] **Offline Voice Input:** On-device dictation for hands-free memory notes
-- [ ] **SwiftData / Encrypted Storage:** Migration to SwiftData with hardware-backed data protection
-
----
 
 ## 👨‍💻 Developer
 
